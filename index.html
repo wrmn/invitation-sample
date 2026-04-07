@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>The Wedding of Nama & Nama</title>
+  <meta name="description" content="Undangan Pernikahan Nama & Nama - 12 Desember 2025">
+  <meta property="og:title" content="The Wedding of Nama & Nama">
+  <meta property="og:description" content="Kami mengundang Anda untuk hadir di hari bahagia kami.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1000&auto=format&fit=crop">
+  <meta property="og:type" content="website">
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Josefin+Sans:wght@300;400;600&family=Lato:wght@300;400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Use the existing styles provided in your original code */
+    /* [Keeping your CSS variables and layout logic for consistency] */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --gold: #c9a84c; --gold-light: #e8d5a3; --gold-dark: #8b6914;
+      --cream: #fdf8f0; --cream-dark: #f5ede0; --brown: #5c3d1e;
+      --text-dark: #2c1810; --white: #ffffff;
+    }
+    body { font-family: 'Josefin Sans', sans-serif; background: var(--cream); color: var(--text-dark); overflow-x: hidden; }
+    
+    /* Global Section Transitions */
+    .fade-up { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* Re-using your specific section styles */
+    section { padding: 80px 24px; text-align: center; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(28px, 6vw, 42px); color: var(--brown); margin-bottom: 16px; }
+    .section-title.script { font-family: 'Great Vibes', cursive; font-size: clamp(40px, 10vw, 64px); color: var(--gold-dark); }
+    .gold-divider { width: 60px; height: 2px; background: var(--gold); margin: 16px auto 32px; }
+    
+    /* Cover Styling */
+    #cover { min-height: 100vh; position: relative; display: flex; align-items: center; justify-content: center; text-align: center; background: #eee; }
+    .cover-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.3); z-index: 1; }
+    .cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+    .cover-content { position: relative; z-index: 5; color: white; width: 100%; padding: 20px; }
+
+    /* Utility Styles */
+    .btn-primary { padding: 12px 36px; border: 1px solid currentColor; background: transparent; cursor: pointer; text-transform: uppercase; letter-spacing: 2px; font-size: 11px; transition: 0.3s; }
+    .btn-primary:hover { background: white; color: black; }
+    .couple-photo { width: 180px; height: 180px; border-radius: 50%; border: 4px solid var(--gold-light); margin: 0 auto 20px; overflow: hidden; }
+    .couple-photo img { width: 100%; height: 100%; object-fit: cover; }
+    
+    /* Navigation */
+    #main-content { display: none; }
+    .nav-dots { position: fixed; right: 16px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 100; }
+    .nav-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold-light); cursor: pointer; }
+    .nav-dot.active { background: var(--gold); transform: scale(1.3); }
+
+    /* RSVP Form */
+    .rsvp-form { max-width: 500px; margin: 0 auto; text-align: left; background: white; padding: 30px; border: 1px solid var(--gold-light); }
+    .form-input { width: 100%; padding: 12px; margin-top: 8px; margin-bottom: 20px; border: 1px solid #ddd; }
+  </style>
+</head>
+<body>
+
+  <div id="cover">
+    <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=2000&auto=format&fit=crop" class="cover-img" alt="Wedding Background">
+    <div class="cover-overlay" id="bg-overlay"></div>
+    
+    <div class="cover-content">
+      <p style="letter-spacing: 5px; text-transform: uppercase; font-size: 12px; margin-bottom: 20px;">The Wedding of</p>
+      <h1 id="txt-names" style="font-family: 'Playfair Display', serif; font-size: clamp(40px, 8vw, 80px); font-style: italic;">NAMA & NAMA</h1>
+      <p id="txt-date" style="margin: 20px 0; letter-spacing: 3px;">SABTU, 12 DESEMBER 2025</p>
+      
+      <div style="margin-top: 40px;">
+        <p style="font-size: 11px; opacity: 0.8; margin-bottom: 8px;">Kepada Yth.</p>
+        <h2 id="txt-guest" style="font-size: 22px; font-weight: 300; margin-bottom: 30px;">Nama Tamu</h2>
+        <button class="btn-primary" onclick="openInvitation()">Buka Undangan</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="main-content">
+    <section id="intro">
+      <div class="fade-up">
+        <p style="font-size: 24px; color: var(--gold-dark); margin-bottom: 20px;">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+        <p class="section-label">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
+        <div class="gold-divider"></div>
+        <p style="max-width: 600px; margin: 0 auto; line-height: 1.8;">
+          Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami.
+        </p>
+      </div>
+    </section>
+
+    <section id="couple" style="background: white;">
+      <div class="fade-up">
+        <h2 class="section-title script">Mempelai</h2>
+        <div class="gold-divider"></div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; margin-top: 40px;">
+          <div style="max-width: 250px;">
+            <div class="couple-photo">
+              <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=500&auto=format&fit=crop" alt="Bride">
+            </div>
+            <h3 style="font-family: 'Great Vibes', cursive; font-size: 32px;">Nama Wanita</h3>
+            <p style="font-size: 14px; margin-top: 10px;">Putri dari Bapak Fulan & Ibu Fulani</p>
+          </div>
+          <div style="font-family: 'Great Vibes', cursive; font-size: 50px; align-self: center; color: var(--gold);">&</div>
+          <div style="max-width: 250px;">
+            <div class="couple-photo">
+              <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?q=80&w=500&auto=format&fit=crop" alt="Groom">
+            </div>
+            <h3 style="font-family: 'Great Vibes', cursive; font-size: 32px;">Nama Pria</h3>
+            <p style="font-size: 14px; margin-top: 10px;">Putra dari Bapak Fulan & Ibu Fulani</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="events" style="background: var(--cream-dark);">
+      <div class="fade-up">
+        <h2 class="section-title">Waktu & Tempat</h2>
+        <div class="gold-divider"></div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 900px; margin: 0 auto;">
+          <div style="background: white; padding: 40px; border: 1px solid var(--gold-light);">
+            <h3 style="text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px;">Akad Nikah</h3>
+            <p>Jumat, 12 Desember 2025</p>
+            <p>08.00 - 10.00 WIB</p>
+            <p style="margin-top: 15px; font-weight: bold;">Masjid Agung Baitul Hikmah</p>
+          </div>
+          <div style="background: white; padding: 40px; border: 1px solid var(--gold-light);">
+            <h3 style="text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px;">Resepsi</h3>
+            <p>Sabtu, 12 Desember 2025</p>
+            <p>11.00 - 13.00 WIB</p>
+            <p style="margin-top: 15px; font-weight: bold;">Grand Ballroom Hotel Mulia</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rsvp">
+      <div class="fade-up">
+        <h2 class="section-title">Konfirmasi Kehadiran</h2>
+        <div class="rsvp-form">
+          <label>Nama Lengkap</label>
+          <input type="text" id="rsvp-name" class="form-input" placeholder="Masukkan nama Anda">
+          <label>Pilih Kehadiran</label>
+          <select id="rsvp-status" class="form-input">
+            <option value="hadir">Hadir</option>
+            <option value="tidak">Tidak Dapat Hadir</option>
+          </select>
+          <button class="btn-primary" style="width: 100%; background: var(--gold-dark); color: white; border: none;" onclick="sendRSVP()">Kirim Konfirmasi</button>
+        </div>
+      </div>
+    </section>
+
+    <footer style="padding: 40px; background: #222; color: #777; font-size: 12px; letter-spacing: 2px;">
+      THE WEDDING OF NAMA & NAMA &copy; 2025
+    </footer>
+  </div>
+
+  <audio id="bg-music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // 1. Get Guest Name from URL (?to=John+Doe)
+    const urlParams = new URLSearchParams(window.location.search);
+    const guestName = urlParams.get('to') || "Tamu Undangan";
+    document.getElementById('txt-guest').innerText = guestName;
+    document.getElementById('rsvp-name').value = guestName;
+
+    // 2. Open Invitation Logic
+    function openInvitation() {
+      document.getElementById('cover').style.display = 'none';
+      document.getElementById('main-content').style.display = 'block';
+      
+      // Try to play music
+      const music = document.getElementById('bg-music');
+      music.play().catch(() => console.log("User interaction required for audio"));
+
+      // Trigger scroll animations
+      initAnimations();
+    }
+
+    // 3. Scroll Animations
+    function initAnimations() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    }
+
+    // 4. RSVP Feedback
+    function sendRSVP() {
+      const name = document.getElementById('rsvp-name').value;
+      if(!name) return alert("Mohon masukkan nama");
+      alert(`Terima kasih ${name}, konfirmasi Anda telah kami terima!`);
+    }
+  </script>
+</body>
+</html>
